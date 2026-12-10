@@ -14,7 +14,7 @@
       flake-utils,
       crane,
     }:
-    flake-utils.lib.eachDefaultSystem (
+    flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
       system:
       let
         pkgs = import nixpkgs { inherit system; };
@@ -23,8 +23,8 @@
         src = pkgs.fetchFromGitHub {
           owner = "ibisjp";
           repo = "ibis-office";
-          rev = "v0.8.4";
-          hash = "sha256-esCu+LtAEsX5H1Yo4LDib2nDMmOZu6gq+48oZMOOWBY=";
+          rev = "v0.8.5";
+          hash = "sha256-3XEdXAtSzgFZIwWZu9HYZFQv2aRrpjZvXcMBVasemN8=";
           fetchSubmodules = true;
         };
 
@@ -38,7 +38,7 @@
 
         commonArgs = {
           pname = "ibis-office";
-          version = "0.8.4";
+          version = "0.8.5";
           strictDeps = true;
 
           nativeBuildInputs = with pkgs; [
