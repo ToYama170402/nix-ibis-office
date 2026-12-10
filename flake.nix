@@ -20,19 +20,18 @@
       {
         packages.default = pkgs.rustPlatform.buildRustPackage {
           pname = "ibis-office";
-          version = "0.8.1";
-          cargoPatches = [ ./fix-build4linux.patch ];
+          version = "0.8.3";
           doCheck = false;
 
           src = pkgs.fetchFromGitHub {
             owner = "ibisjp";
             repo = "ibis-office";
-            rev = "v0.8.1";
-            hash = "sha256-L5WJUZ8pSo2TDZzbBomempLmW5M1zzxMfi9zEe7XRhw=";
+            rev = "v0.8.3";
+            hash = "sha256-f8x2PoEIbjAAyDovz2ZtrbOWt0Bv6NFCPY7lj4tr+Hg=";
             fetchSubmodules = true;
           };
 
-          cargoHash = "sha256-CtOZq7+pJKABIsruuaMAf8r2gFSBD4mZysZiR/1pHm8=";
+          cargoHash = "sha256-Xpni94A5ljmxfZ/+K25wFzcUMpEvHKAOBWbVoo5mFNU=";
 
           nativeBuildInputs = with pkgs; [
             pkg-config
