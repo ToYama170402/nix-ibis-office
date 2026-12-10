@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
+    crane.url = "github:ipetkov/crane";
   };
 
   outputs =
@@ -11,27 +12,34 @@
       self,
       nixpkgs,
       flake-utils,
+      crane,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-      in
-      {
-        packages.default = pkgs.rustPlatform.buildRustPackage {
+        craneLib = crane.mkLib pkgs;
+
+        src = pkgs.fetchFromGitHub {
+          owner = "ibisjp";
+          repo = "ibis-office";
+          rev = "v0.8.3";
+          hash = "sha256-f8x2PoEIbjAAyDovz2ZtrbOWt0Bv6NFCPY7lj4tr+Hg=";
+          fetchSubmodules = true;
+        };
+
+        dummySrc = craneLib.mkDummySrc {
+          inherit src;
+          extraDummyScript = ''
+            rm -rf $out/forks
+            cp -r ${src}/forks $out/forks
+          '';
+        };
+
+        commonArgs = {
           pname = "ibis-office";
           version = "0.8.3";
-          doCheck = false;
-
-          src = pkgs.fetchFromGitHub {
-            owner = "ibisjp";
-            repo = "ibis-office";
-            rev = "v0.8.3";
-            hash = "sha256-f8x2PoEIbjAAyDovz2ZtrbOWt0Bv6NFCPY7lj4tr+Hg=";
-            fetchSubmodules = true;
-          };
-
-          cargoHash = "sha256-Xpni94A5ljmxfZ/+K25wFzcUMpEvHKAOBWbVoo5mFNU=";
+          strictDeps = true;
 
           nativeBuildInputs = with pkgs; [
             pkg-config
@@ -44,29 +52,50 @@
             libxkbcommon
             wayland
           ];
-
-          postFixup = ''
-            for bin in $out/bin/*; do
-              wrapProgram "$bin" \
-                --prefix LD_LIBRARY_PATH : "${
-                  pkgs.lib.makeLibraryPath (
-                    with pkgs;
-                    [
-                      wayland
-                      libxkbcommon
-                      libglvnd
-                      vulkan-loader
-                      libX11
-                      libXcursor
-                      libXi
-                      libxcb
-                    ]
-                  )
-                }"
-            done
-          '';
-
         };
+
+        cargoArtifacts = craneLib.buildDepsOnly (
+          commonArgs
+          // {
+            inherit dummySrc;
+          }
+        );
+
+        ibis-office = craneLib.buildPackage (
+          commonArgs
+          // {
+            inherit src cargoArtifacts;
+            doCheck = false;
+
+            postFixup = ''
+              for bin in $out/bin/*; do
+                wrapProgram "$bin" \
+                  --prefix LD_LIBRARY_PATH : "${
+                    pkgs.lib.makeLibraryPath (
+                      with pkgs;
+                      [
+                        wayland
+                        libxkbcommon
+                        libglvnd
+                        vulkan-loader
+                        libX11
+                        libXcursor
+                        libXi
+                        libxcb
+                      ]
+                    )
+                  }"
+              done
+            '';
+          }
+        );
+      in
+      {
+        checks = {
+          inherit ibis-office;
+        };
+
+        packages.default = ibis-office;
 
         formatter = pkgs.nixfmt;
       }
