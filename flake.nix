@@ -23,8 +23,8 @@
         src = pkgs.fetchFromGitHub {
           owner = "ibisjp";
           repo = "ibis-office";
-          rev = "v0.8.3";
-          hash = "sha256-f8x2PoEIbjAAyDovz2ZtrbOWt0Bv6NFCPY7lj4tr+Hg=";
+          rev = "v0.8.4";
+          hash = "sha256-esCu+LtAEsX5H1Yo4LDib2nDMmOZu6gq+48oZMOOWBY=";
           fetchSubmodules = true;
         };
 
@@ -38,7 +38,7 @@
 
         commonArgs = {
           pname = "ibis-office";
-          version = "0.8.3";
+          version = "0.8.4";
           strictDeps = true;
 
           nativeBuildInputs = with pkgs; [
