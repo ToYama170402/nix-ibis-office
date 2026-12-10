@@ -56,10 +56,10 @@
                       libxkbcommon
                       libglvnd
                       vulkan-loader
-                      xorg.libX11
-                      xorg.libXcursor
-                      xorg.libXi
-                      xorg.libxcb
+                      libX11
+                      libXcursor
+                      libXi
+                      libxcb
                     ]
                   )
                 }"
