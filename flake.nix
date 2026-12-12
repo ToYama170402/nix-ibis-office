@@ -19,12 +19,13 @@
       let
         pkgs = import nixpkgs { inherit system; };
         craneLib = crane.mkLib pkgs;
+        version = "0.8.12";
 
         src = pkgs.fetchFromGitHub {
           owner = "ibisjp";
           repo = "ibis-office";
-          rev = "v0.8.11";
-          hash = "sha256-xywdNB5sojzkOJsp6fTYK3qrELQ+uzWt6jp0TZUHsmI=";
+          rev = "v${version}";
+          hash = "sha256-CFtZIzShVXOxR/pR41akLDM0vtr2YQcwDISsrv49O9E=";
           fetchSubmodules = true;
         };
 
@@ -38,7 +39,7 @@
 
         commonArgs = {
           pname = "ibis-office";
-          version = "0.8.11";
+          inherit version;
           strictDeps = true;
 
           nativeBuildInputs = with pkgs; [
