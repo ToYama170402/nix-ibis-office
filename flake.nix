@@ -19,13 +19,13 @@
       let
         pkgs = import nixpkgs { inherit system; };
         craneLib = crane.mkLib pkgs;
-        version = "0.8.12";
+        version = "0.8.13";
 
         src = pkgs.fetchFromGitHub {
           owner = "ibisjp";
           repo = "ibis-office";
           rev = "v${version}";
-          hash = "sha256-CFtZIzShVXOxR/pR41akLDM0vtr2YQcwDISsrv49O9E=";
+          hash = "sha256-TWxFI5wE74o8KBjItz9yuyyVF2a07lNaPPZ+azUuY8I=";
           fetchSubmodules = true;
         };
 
